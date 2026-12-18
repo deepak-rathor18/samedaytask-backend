@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "SameDay BBPS API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/health" }
+    },
+    {
+      "name": "Billers",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/billers" }
+    },
+    {
+      "name": "Fetch Bill",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/bills/fetch",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productCode\": \"REPLACE_WITH_SANDBOX_PRODUCT_CODE\",\n  \"number\": \"5008\",\n  \"customerNumber\": \"9876543210\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Check Charges",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/api/bills/charges",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quoteId\": \"REPLACE_WITH_QUOTE_ID\",\n  \"amount\": 1000\n}"
+        }
+      }
+    },
+    {
+      "name": "List Transactions",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/transactions" }
+    }
+  ]
+}
