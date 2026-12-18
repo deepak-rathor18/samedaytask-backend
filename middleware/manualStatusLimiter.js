@@ -1,7 +1,7 @@
 const recentChecks = new Map();
 
 function manualStatusLimiter(req, res, next) {
-  const key = `${req.sessionId}:${req.params.id}`;
+  const key = `${req.ip}:${req.params.id}`;
   const now = Date.now();
   const previous = recentChecks.get(key) || 0;
   if (now - previous < 15000) {

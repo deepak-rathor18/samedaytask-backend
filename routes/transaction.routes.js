@@ -1,5 +1,4 @@
 const express = require("express");
-const { sessionMiddleware } = require("../middleware/session");
 const { manualStatusLimiter } = require("../middleware/manualStatusLimiter");
 const {
   listTransactions,
@@ -10,9 +9,9 @@ const {
 
 const router = express.Router();
 
-router.get("/", sessionMiddleware, listTransactions);
-router.get("/:id", sessionMiddleware, getTransaction);
-router.post("/:id/status", sessionMiddleware, manualStatusLimiter, manualStatus);
-router.get("/:id/receipt", sessionMiddleware, getReceipt);
+router.get("/", listTransactions);
+router.get("/:id", getTransaction);
+router.post("/:id/status", manualStatusLimiter, manualStatus);
+router.get("/:id/receipt", getReceipt);
 
 module.exports = router;

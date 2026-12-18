@@ -25,7 +25,7 @@ async function listTransactions(req, res, next) {
     }
 
     const { q, status, productCode, from, to, page, limit } = parsed.data;
-    const filter = { sessionId: req.sessionId };
+    const filter = {};
     if (q) {
       const literalQuery = escapeRegex(q);
       filter.$or = [
@@ -72,7 +72,6 @@ async function getTransaction(req, res, next) {
     }
     const transaction = await Transaction.findOne({
       _id: req.params.id,
-      sessionId: req.sessionId,
     });
     if (!transaction) {
       return res.status(404).json({
@@ -102,7 +101,6 @@ async function manualStatus(req, res, next) {
     }
     let transaction = await Transaction.findOne({
       _id: req.params.id,
-      sessionId: req.sessionId,
     });
     if (!transaction) {
       return res.status(404).json({
@@ -203,7 +201,6 @@ async function getReceipt(req, res, next) {
     }
     const transaction = await Transaction.findOne({
       _id: req.params.id,
-      sessionId: req.sessionId,
       status: "SUCCESS",
     });
     if (!transaction) {

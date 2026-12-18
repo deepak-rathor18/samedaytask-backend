@@ -31,3 +31,11 @@ expiry. The separate anonymous session cookie remains for bill quote ownership
 and rate limiting; it is not user authentication. Do not use this demo login
 for production customers.
 
+Authenticated transaction history, detail, status-check, and receipt endpoints
+are shared across sessions so the demo account can see its transactions from
+different browsers and devices. Access still requires the protected API
+authentication. Bill quotes and payment confirmation remain bound to their
+originating anonymous session. Before supporting multiple real customer
+accounts, scope transactions to an authenticated user instead of sharing this
+history.
+
